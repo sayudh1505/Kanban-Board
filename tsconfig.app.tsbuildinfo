@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/components/columncontainer.tsx","./src/components/kanbanboard.tsx","./src/components/taskcard.tsx","./src/icons/plusicon.tsx","./src/icons/trashicon.tsx"],"version":"5.9.3"}
