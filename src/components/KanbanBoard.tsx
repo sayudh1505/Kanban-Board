@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import PlusIcon from "../icons/PlusIcon";
 import { Column, Id, Task } from "../types";
 import ColumnContainer from "./ColumnContainer";
@@ -17,11 +17,43 @@ import { createPortal } from "react-dom";
 import TaskCard from "./TaskCard";
 
 function KanbanBoard() {
-  const [columns, setColumns] = useState<Column[]>([]);
+  const [columns, setColumns] = useState<Column[]>(() => {
+    try {
+      const savedColumns = localStorage.getItem("kanban-columns");
+      return savedColumns ? JSON.parse(savedColumns) : [];
+    } catch {
+      return [];
+    }
+  });
   const columnsId = useMemo(() => columns.map((col) => col.id), [columns]);
-  const [tasks, setTasks] = useState<Task[]>([]);
+  const [tasks, setTasks] = useState<Task[]>(() => {
+    try {
+      const savedTasks = localStorage.getItem("kanban-tasks");
+      return savedTasks ? JSON.parse(savedTasks) : [];
+    } catch {
+      return [];
+    }
+  });
   const [activeColumn, setActiveColumn] = useState<Column | null>(null);
   const [activeTask, setActiveTask] = useState<Task | null>(null);
+
+  // Save columns to localStorage whenever columns change
+  useEffect(() => {
+    try {
+      localStorage.setItem("kanban-columns", JSON.stringify(columns));
+    } catch (error) {
+      console.error("Failed to save columns to localStorage:", error);
+    }
+  }, [columns]);
+
+  // Save tasks to localStorage whenever tasks change
+  useEffect(() => {
+    try {
+      localStorage.setItem("kanban-tasks", JSON.stringify(tasks));
+    } catch (error) {
+      console.error("Failed to save tasks to localStorage:", error);
+    }
+  }, [tasks]);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
